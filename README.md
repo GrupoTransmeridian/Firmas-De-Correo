@@ -10,6 +10,7 @@ y se descargan las firmas en PNG, una por una o en ZIP.
 - **Antares Aduanas** (`/antares-aduanas/`): PNG de 600 × 247 px
 - **Transportes Meridian** (`/tm/`): PNG de 600 × 180 px
 - **Mercator Perú** (`/mercator-peru/`): PNG de 600 × 180 px
+- **Mercator Bolivia** (`/mercator-bolivia/`): PNG de 600 × 247 px
 - **Transmeridian** (`/transmeridian/`): PNG de 600 × 180 px
 
 Sitio: https://grupotransmeridian.github.io/Firmas-De-Correo/
