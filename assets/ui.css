@@ -290,3 +290,27 @@ footer::before{content:"";display:block;height:4px;max-width:1240px;margin:0 aut
   width:calc(100% - 2*clamp(18px,4vw,40px))}
 footer .wrap{border-top:0}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}}
+
+/* ---------- v2.2 · tipografía PP Formula en toda la interfaz ---------- */
+:root{--ff:"PP Formula Extended","GT Formula UI",Arial,sans-serif}
+html{font-synthesis:none}
+body,body :where(:not(svg):not(svg *)){font-family:var(--ff)!important;font-weight:400!important}
+body{font-size:14.5px;letter-spacing:.005em}
+.lead{font-size:15px;line-height:1.7}
+.eyebrow,.stage-label,.filename{letter-spacing:.1em;font-size:11.5px}
+.tab{font-size:13.5px}
+label.l,.field>span.l{font-size:12.5px;letter-spacing:.02em}
+label.l .opt{font-size:12px}
+input[type=text],input[type=email],input[type=tel]{font-size:14.5px}
+textarea{font-size:13px;line-height:1.75}
+.hint,.note,.rows .sub{font-size:12.5px}
+button.primary{font-size:14px;letter-spacing:.03em}
+button.ghost,.go,.back{font-size:13px}
+.cap code,.cap .spec,.cap label{font-size:12px}
+.filename code{font-size:13px}
+.card h2{font-size:17px}
+.rows .nm{font-size:14px}
+.chip{font-size:11px}
+.cols li{font-size:12.5px}
+.gallery h3{font-size:15px}
+.lead b,.manual strong,.summary strong{color:var(--cobalt)}
