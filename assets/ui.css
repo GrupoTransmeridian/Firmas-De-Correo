@@ -240,3 +240,53 @@ body.home main .wrap{padding-block:8px 56px;display:grid;grid-template-columns:r
   .cap{gap:8px}
   button.primary{width:100%;justify-content:center}
 }
+
+/* ---------- v2.1 · color y profundidad ---------- */
+:root{--page:#f3f6fb}
+body{background:var(--page);position:relative;isolation:isolate}
+/* aurora de marca detrás de la cabecera */
+body::before{content:"";position:absolute;z-index:-2;left:0;right:0;top:0;height:clamp(560px,62vh,720px);pointer-events:none;
+  background:
+    radial-gradient(42% 60% at 12% 18%,rgba(178,210,229,.95),transparent 70%),
+    radial-gradient(34% 52% at 58% 6%,rgba(255,223,140,.55),transparent 70%),
+    radial-gradient(30% 46% at 88% 30%,color-mix(in srgb,var(--accent) 55%,transparent),transparent 72%),
+    radial-gradient(36% 50% at 40% 62%,rgba(190,219,132,.35),transparent 72%),
+    linear-gradient(180deg,#e7effa 0%,#eef3fb 60%,var(--page) 100%);
+  -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+/* trazos de ruta, como recorrido de A a B */
+body::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:clamp(560px,62vh,720px);pointer-events:none;opacity:.55;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 640' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23003ad7' stroke-width='1.2'%3E%3Cpath d='M-20 470 C 300 380, 520 560, 820 430 S 1260 300, 1460 380' opacity='.35'/%3E%3Cpath d='M-20 520 C 340 430, 560 610, 860 480 S 1280 350, 1460 430' opacity='.22'/%3E%3Cpath d='M-20 420 C 260 330, 480 500, 780 380 S 1240 250, 1460 330' stroke-dasharray='3 7' opacity='.35'/%3E%3C/g%3E%3C/svg%3E") center top/100% 100% no-repeat;
+  -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);
+  animation:drift 18s var(--ease-io) infinite alternate}
+@keyframes drift{from{transform:translateX(-1.5%)}to{transform:translateX(1.5%)}}
+.topbar{background:rgba(255,255,255,.55)}
+.topbar.scrolled{background:rgba(255,255,255,.82)}
+.eyebrow{background:rgba(255,255,255,.75);border-color:rgba(0,58,215,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lead{color:#3f5088}
+.back{background:rgba(255,255,255,.8)}
+
+/* tarjetas sobre el fondo: más presencia */
+.panel{border-color:rgba(0,58,215,.08);box-shadow:0 1px 2px rgba(10,31,102,.05),0 24px 50px -28px rgba(10,31,102,.35)}
+.stage{background:linear-gradient(160deg,#ffffff 0%,#f2f6fd 45%,color-mix(in srgb,var(--accent) 22%,#eef3fb) 100%);border-color:rgba(0,58,215,.10);
+  box-shadow:0 1px 2px rgba(10,31,102,.05),0 24px 50px -28px rgba(10,31,102,.35)}
+.stage::after{height:5px;background:linear-gradient(90deg,var(--cobalt) 0%,#3d6dff 40%,var(--accent) 100%)}
+input[type=text],input[type=email],input[type=tel],textarea{background:#f1f5fc}
+.tabs{background:#eef3fb}
+.issues li{background:#f1f5fc}
+.filename code{background:#f6f9fe}
+
+/* portada */
+body.home .card{border-color:rgba(0,58,215,.08);box-shadow:0 1px 2px rgba(10,31,102,.05),0 18px 40px -26px rgba(10,31,102,.30)}
+.card .shot{background:linear-gradient(150deg,#f7f9fd 0%,#eef3fb 55%,color-mix(in srgb,var(--c,var(--acero)) 26%,#eef3fb) 100%)}
+.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;
+  background:linear-gradient(135deg,var(--cobalt),var(--c,var(--acero)));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transition:opacity .5s var(--ease)}
+.card:hover::after{opacity:1}
+
+/* pie con la franja de colores corporativos */
+footer{position:relative}
+footer::before{content:"";display:block;height:4px;max-width:1240px;margin:0 auto 0;border-radius:4px;
+  background:linear-gradient(90deg,#003ad7 0 25%,#b2d2e5 25% 50%,#ffdf8c 50% 75%,#bedb84 75% 100%);opacity:.9;
+  width:calc(100% - 2*clamp(18px,4vw,40px))}
+footer .wrap{border-top:0}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}}
