@@ -314,3 +314,7 @@ button.ghost,.go,.back{font-size:13px}
 .cols li{font-size:12.5px}
 .gallery h3{font-size:15px}
 .lead b,.manual strong,.summary strong{color:var(--cobalt)}
+
+.logout{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;color:var(--muted);font-size:13px;text-decoration:none;white-space:nowrap;transition:color .25s,background .25s}
+.logout:hover{color:var(--cobalt);background:var(--soft)}
+@media(max-width:600px){.logout{padding:0 8px;font-size:12px}}
